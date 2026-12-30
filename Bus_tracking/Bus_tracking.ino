@@ -12,7 +12,7 @@
 const char* WIFI_SSID = "YOUR_WIFI";
 const char* WIFI_PASS = "YOUR_PASSWORD";
 
-const int TOTAL_SEATS = 45;
+const int TOTAL_SEATS = 50;
 const uint8_t KEYPAD_ADDR = 0x20;     // PCF8574A boards use 0x38
 const double STOP_RADIUS_M = 60;
 

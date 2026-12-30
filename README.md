@@ -9,13 +9,28 @@
 
 > 🏆 **Selected in the Top 1000 ideas of Naan Mudhalvan Niral Thiruvizha 2.0 (2025)**, the Tamil Nadu statewide hackathon for final year engineering students. Our team, **The Elite Club**, received a **₹10,000 grant** to build the prototype.
 
-
 <p align="center">
   <img src="Images/prototype.jpg" alt="Prototype with LCD, keypad, two buttons and camera module" width="300">
   &nbsp;&nbsp;
   <img src="Images/blynk-dashboard.png" alt="Blynk dashboard showing stop name, latitude, longitude and 45 free seats" width="300">
 </p>
 <p align="center"><em>Our working prototype and its Blynk dashboard, from the original project</em></p>
+
+## 🎥 Demo
+
+**[▶ Watch the demo video (Google Drive)](https://drive.google.com/drive/folders/1QUEUjdREcthgucfWZRNEkTWNJ1-AZj1D?usp=drive_link)**
+
+We recorded the prototype and the Blynk app side by side. The demo version started with **50 seats**.
+
+| Location | Action | Free seats |
+|---|---|---|
+| ACGCET | Start | 50 |
+| ACGCET | 5 tickets entered | 45 |
+| CSIR-CECRI | GPS detects the stop, 5 seats freed automatically | 50 |
+| CSIR-CECRI | 8 tickets entered | 42 |
+| Alagappa Mgt | GPS detects the stop, 8 seats freed automatically | 50 |
+
+*The demo used the original project code. The code in this repository is a newer version.*
 
 ## At a glance
 
@@ -35,13 +50,15 @@ We focused on two parts: **live location** and **live seat availability**.
 
 ## How it works
 
+This is how the current code is designed to work:
+
 1. **The conductor enters a ticket.** Choose the destination stop on the keypad, then type the number of tickets.
-2. **The seat count goes down.** The device subtracts the tickets from the 45 seats.
+2. **The seat count goes down.** The device subtracts the tickets from the 50 seats.
 3. **GPS follows the bus.** The device checks its distance to each stop every 2 seconds.
 4. **Seats become free automatically.** When the bus comes within 60 m of a stop, the seats of passengers going there are released.
 5. **Passengers see it live.** Location, speed and free seats go to the Blynk app over Wi-Fi.
 
-**Example:** 3 tickets to CSIR-CECRI and 5 to the Railway Station leave 37 free seats. When the bus reaches CSIR-CECRI, the count goes up to 40 without any key press.
+**Example:** At ACGCET, 4 passengers buy tickets to CSIR-CECRI and 1 to Alagappa Mgt, so 45 seats are free. At CSIR-CECRI, only the 4 seats are released and the count becomes **49**. The last passenger's seat stays taken until Alagappa Mgt.
 
 ## System design
 
@@ -71,7 +88,7 @@ The I2C bus uses D2 (SDA) and D1 (SCL).
 
 | Item | Status |
 |---|---|
-| Prototype | ✅ Built, and GPS worked in the demonstration |
+| Prototype | ✅ Built and demonstrated on video |
 | Code in this repository | 🔄 Rewritten after the project, not yet tested on hardware |
 | Live camera video | 📌 Planned |
 
